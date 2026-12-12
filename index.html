@@ -341,10 +341,12 @@
 
 
   /* ---- 3D podium ---- */
-  .p3d-stage { position: relative; height: 225px; margin: 0 0 18px; perspective: 1000px; perspective-origin: 50% 20%;
-    border: 1px solid var(--line); border-radius: 16px; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none;
-    background: radial-gradient(ellipse at 50% 100%, rgba(217,166,62,.22), transparent 60%), radial-gradient(ellipse at 50% 0%, var(--surface-2), var(--surface) 70%);
-    box-shadow: var(--shadow); }
+  .p3d-stage { position: relative; height: 250px; margin: 0 0 18px; perspective: 1000px; perspective-origin: 50% 20%;
+    overflow: visible; cursor: grab; touch-action: pan-y; user-select: none; background: none; border: none; box-shadow: none; }
+  .p3d-stage::before { content: ""; position: absolute; left: 50%; bottom: -20px; width: min(720px, 100%); height: 300px; transform: translateX(-50%);
+    pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse 50% 60% at 50% 85%, rgba(242,199,92,.30), rgba(217,166,62,.10) 45%, transparent 72%); }
+  .p3d-scene { z-index: 1; }
   .p3d-stage:active { cursor: grabbing; }
   .p3d-scene { position: absolute; left: 50%; bottom: 38px; width: 0; height: 0; transform-style: preserve-3d; }
   .p3d-floor { position: absolute; width: 520px; height: 520px; left: -260px; top: -260px; border-radius: 50%;
@@ -375,9 +377,9 @@
   @keyframes p3dPop { from { opacity: 0; transform: translateX(-50%) translateY(14px) scale(.6); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
   @keyframes p3dFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
   @keyframes p3dSpin { from { background-position: 0 0; } to { background-position: 28px 0; } }
-  .p3d-hint { position: absolute; right: 12px; bottom: 8px; font-size: .66rem; color: var(--ink-soft); opacity: .8; }
+  .p3d-hint { position: absolute; right: 12px; bottom: 8px; z-index: 2; font-size: .66rem; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
   .board-wrap { transition: transform .25s ease; transform-origin: 50% 50%; }
-  @media (max-width: 560px) { .p3d-stage { height: 220px; } .p3d-scene { bottom: 32px; } }
+  @media (max-width: 560px) { .p3d-stage { height: 240px; } .p3d-scene { bottom: 32px; } }
   @media (prefers-reduced-motion: reduce) { .p3d-cube, .p3d-fig, .p3d-ball, .p3d-ball::after { animation: none !important; } }
 
   table.board .avatar { width: 38px; height: 38px; font-size: .85rem; }

@@ -379,13 +379,99 @@
   .board-wrap { transition: transform .25s ease; transform-origin: 50% 50%; }
   @media (max-width: 560px) { .p3d-stage { height: 320px; } .p3d-scene { transform: scale(.82); } }
   @media (prefers-reduced-motion: reduce) { .p3d-cube, .p3d-fig, .p3d-ball, .p3d-ball::after { animation: none !important; } }
+
+  /* ---- 3D: header ball ---- */
+  .brand-icon.ball3d { position: relative; overflow: hidden; font-size: 0;
+    background: radial-gradient(circle at 32% 28%, #FFF6D6, #F2C75C 30%, #B9862A 65%, #5E3F0E 100%);
+    box-shadow: 0 0 0 1px rgba(217,166,62,.5), 0 0 26px rgba(242,199,92,.45), 0 10px 22px rgba(0,0,0,.35);
+    animation: p3dFloat 3.2s ease-in-out infinite; }
+  .brand-icon.ball3d::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: .38;
+    background: repeating-linear-gradient(90deg, transparent 0 8px, rgba(94,63,14,.95) 8px 9px); background-size: 36px 100%;
+    animation: p3dSpinW 3s linear infinite; }
+  .brand-icon.ball3d::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.75), transparent 28%), radial-gradient(circle at 70% 80%, transparent 40%, rgba(0,0,0,.35) 75%); }
+  @keyframes p3dSpinW { from { background-position: 0 0; } to { background-position: 36px 0; } }
+
+  /* ---- 3D: buttons with relief ---- */
+  .btn, .tab, .tab-sm, .tab-trophy, .view-btn, .evol-legend-btn { transition: transform .08s ease, box-shadow .08s ease, filter .15s ease, background .15s ease, color .15s ease; }
+  .btn-gold { box-shadow: 0 4px 0 #8A6420, 0 9px 18px rgba(217,166,62,.28); }
+  .btn-ghost { box-shadow: 0 3px 0 var(--line); }
+  .tab[aria-selected="true"], .tab-trophy[aria-selected="true"] { box-shadow: 0 4px 0 #8A6420, 0 8px 16px rgba(217,166,62,.3); }
+  .tab-trophy { box-shadow: 0 3px 0 rgba(217,166,62,.45); }
+  .view-btn[aria-selected="true"] { box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .tab-sm[aria-selected="true"] { box-shadow: 0 3px 0 rgba(217,166,62,.35); }
+  .evol-legend-btn { box-shadow: 0 2px 0 var(--line); }
+  .btn:active, .tab:active, .tab-sm:active, .tab-trophy:active, .view-btn:active, .evol-legend-btn:active {
+    transform: translateY(3px); box-shadow: 0 0 0 transparent !important; }
+
+  /* ---- 3D: stadium background ---- */
+  .app { z-index: 1; }
+  .bg3d { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; perspective: 700px; perspective-origin: 50% 0%; }
+  .bg3d-pitch { position: absolute; left: -60vw; right: -60vw; bottom: -10vh; height: 170vh; transform-origin: 50% 100%;
+    transform: rotateX(74deg);
+    background-color: #12301F;
+    background-image:
+      linear-gradient(rgba(255,255,255,.10) 0 2px, transparent 2px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 90px, transparent 90px 180px);
+    background-size: 100% 360px, 100% 180px;
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.35) 55%, transparent 85%);
+            mask-image: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.35) 55%, transparent 85%); }
+  .bg3d-light { position: absolute; top: -18vh; width: 60vw; height: 60vh; border-radius: 50%; filter: blur(10px);
+    background: radial-gradient(closest-side, rgba(255,244,214,.14), transparent 70%); }
+  .bg3d-light.l { left: -20vw; } .bg3d-light.r { right: -20vw; }
+  :root[data-theme="light"] .bg3d-pitch { background-color: #CFE3D3; opacity: .55; }
+
+  /* ---- 3D: tab transitions ---- */
+  @keyframes view3dIn { from { opacity: 0; transform: perspective(1400px) rotateY(-14deg) rotateX(5deg) translateZ(-80px); }
+                         to   { opacity: 1; transform: none; } }
+  #dashboard.view3d-in { transform-origin: 50% 0; animation: view3dIn .55s cubic-bezier(.2,.8,.25,1) both; }
+
+  /* ---- 3D: winners trophy cabinet ---- */
+  .winners-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .winner-card.w3d { padding: 14px 10px 16px; perspective: 600px; transition: transform .25s ease, border-color .15s ease;
+    background: radial-gradient(ellipse at 50% 30%, rgba(217,166,62,.16), transparent 65%), var(--surface); }
+  .winner-card.w3d:hover, .winner-card.w3d.is-open { transform: translateY(-4px); }
+  .w3d-stage { position: relative; width: 100%; height: 118px; transform-style: preserve-3d; }
+  .w3d-ball { position: absolute; left: 50%; top: 4px; width: 50px; height: 50px; margin-left: -25px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 32% 28%, #FFF6D6, #F2C75C 30%, #B9862A 65%, #5E3F0E 100%);
+    box-shadow: 0 0 24px rgba(242,199,92,.55); animation: p3dFloat 2.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .w3d-ball::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: .36;
+    background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(94,63,14,.95) 9px 10px); background-size: 40px 100%; animation: w3dSpin 3s linear infinite; }
+  .w3d-ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.8), transparent 26%); }
+  .winner-card.w3d:hover .w3d-ball::before, .winner-card.w3d.is-open .w3d-ball::before { animation-duration: .9s; }
+  @keyframes w3dSpin { from { background-position: 0 0; } to { background-position: 40px 0; } }
+  .w3d-ped { position: absolute; left: 50%; bottom: 6px; width: 84px; height: 40px; margin-left: -42px; transform-style: preserve-3d;
+    transform: rotateX(-16deg) rotateY(var(--ry, -24deg)); animation: w3dSway 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .w3d-ped > div { position: absolute; box-sizing: border-box; }
+  .w3d-f { width: 84px; height: 40px; transform: translateZ(28px); background: linear-gradient(180deg, #2B3A30, #18231C);
+    border: 1px solid rgba(217,166,62,.55); display: flex; align-items: center; justify-content: center;
+    font-family: "Iowan Old Style", Georgia, serif; font-weight: 800; font-size: 1rem; color: var(--gold); }
+  .w3d-b { width: 84px; height: 40px; transform: rotateY(180deg) translateZ(28px); background: #121A15; }
+  .w3d-r, .w3d-l { width: 56px; height: 40px; left: 14px; background: linear-gradient(180deg, #223028, #111912); border: 1px solid rgba(217,166,62,.25); }
+  .w3d-r { transform: rotateY(90deg) translateZ(42px); } .w3d-l { transform: rotateY(-90deg) translateZ(42px); }
+  .w3d-t { width: 84px; height: 56px; top: -8px; transform: rotateX(90deg) translateZ(20px); background: linear-gradient(135deg, #D9A63E, #8A6420); }
+  @keyframes w3dSway { 0%,100% { transform: rotateX(-16deg) rotateY(-24deg); } 50% { transform: rotateX(-16deg) rotateY(24deg); } }
+  .winner-card.w3d .winner-avatar { width: 48px; height: 48px; margin-top: 4px; box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+
+  /* ---- 3D: evolution canvas ---- */
+  .evol3d-wrap { padding: 0 !important; overflow: hidden; }
+  .evol3d-canvas { display: block; width: 100%; touch-action: pan-y; cursor: grab; }
+  .evol3d-canvas:active { cursor: grabbing; }
+  .evol-legend-btn.is-focus { border-color: currentColor; background: var(--surface-2); font-weight: 700; }
+  .evol-legend-btn .evol-eye { margin-left: 4px; padding: 0 4px; border-left: 1px solid var(--line); opacity: .7; font-size: .8em; }
+  .evol-legend-btn .evol-eye:hover { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-icon.ball3d, .brand-icon.ball3d::before, .w3d-ball, .w3d-ball::before, .w3d-ped, #dashboard.view3d-in { animation: none !important; }
+  }
 </style>
 </head>
 <body>
+<div class="bg3d" aria-hidden="true"><div class="bg3d-pitch" id="bg3dPitch"></div><div class="bg3d-light l"></div><div class="bg3d-light r"></div></div>
 <div class="app" id="appRoot">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-icon">🏆</span>
+      <span class="brand-icon ball3d" aria-hidden="true"></span>
       <div>
         <h1>Ballon d'Or</h1>
         <p class="tagline">Clasificación del Cártel de la Sagrera</p>
@@ -543,6 +629,8 @@ var AVATAR_PHOTOS = {
   var activeSeason = null;
   var currentSortKey = 'total';
   var evolHidden = {};
+  var evol3d = { yaw: -30, pitch: 22, focus: null, grown: {}, redraw: null };
+  window.addEventListener('resize', function () { if (evol3d.redraw) evol3d.redraw(); });
   var selectedWinnerYear = null;
   var selectedFiestaNight = null;
 
@@ -1075,124 +1163,226 @@ var AVATAR_PHOTOS = {
     var active = PEOPLE.filter(function (n) { return finalCum[n] > 0; }).sort(function (a, b) { return finalCum[b] - finalCum[a]; });
     var maxY = Math.max.apply(null, active.map(function (n) { return finalCum[n]; }).concat([1]));
 
-    var W = 760, H = 260, padL = 34, padR = 16, padT = 16, padB = 30;
-    var plotW = W - padL - padR, plotH = H - padT - padB;
-    function xAt(ts) { return padL + (ts - xMinTS) / (xMaxTS - xMinTS) * plotW; }
-    function yAt(v) { return padT + plotH - (v / maxY) * plotH; }
+    var visible = active.filter(function (n) { return !evolHidden[n]; });
+    var series = visible.map(function (n) {
+      var dates = Object.keys(byPerson[n]).sort();
+      var base = startBalance[n] || 0, cum = base;
+      var steps = [{ ts: xMinTS, cum: base }];
+      dates.forEach(function (d) { cum += byPerson[n][d]; steps.push({ ts: dateTS(d), cum: cum }); });
+      return { name: n, color: avatarColor(n), steps: steps, final: cum };
+    }).sort(function (a, b) { return a.final - b.final; });
 
-    var gridHTML = '';
-    var gridSteps = 4;
-    for (var g = 0; g <= gridSteps; g++) {
-      var gy = padT + plotH - (g / gridSteps) * plotH;
-      gridHTML += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" style="stroke:var(--line)" stroke-width="1"/>';
-      gridHTML += '<text x="' + (padL - 8) + '" y="' + (gy + 3) + '" text-anchor="end" style="fill:var(--ink-soft)" font-size="9">' + fmt(maxY * g / gridSteps) + '</text>';
-    }
-
-    var startD = new Date(xMinTS);
-    var startY = startD.getUTCFullYear(), startM = startD.getUTCMonth();
-    var endD = new Date(xMaxTS);
-    var endY = endD.getUTCFullYear(), endM = endD.getUTCMonth();
+    var startD = new Date(xMinTS), endD = new Date(xMaxTS);
+    var startY = startD.getUTCFullYear(), startM = startD.getUTCMonth(), endY = endD.getUTCFullYear(), endM = endD.getUTCMonth();
     var multiYear = endY > startY;
     var ticks = [];
     for (var ty = startY, tm = startM; ty < endY || (ty === endY && tm <= endM); tm++) {
-      ticks.push(Date.UTC(ty, tm, 1));
+      var tts = Date.UTC(ty, tm, 1); if (tts >= xMinTS) ticks.push(tts);
       if (tm === 11) { tm = -1; ty++; }
     }
-    var showLabel = ticks.map(function (ts, i) { return !(ticks.length > 8 && i % 2 === 1); });
-    var vlinesHTML = ticks.map(function (ts, i) {
-      var x = xAt(ts);
-      return '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (padT + plotH) + '" style="stroke:var(--line)" stroke-width="' + (showLabel[i] ? 1 : 0.5) + '" stroke-dasharray="2,2"/>';
-    }).join('');
-    var xLabelsHTML = ticks.map(function (ts, i) {
-      if (!showLabel[i]) return '';
-      var d = new Date(ts);
-      var label = MONTH_NAMES[d.getUTCMonth()] + (multiYear ? " '" + String(d.getUTCFullYear()).slice(2) : '');
-      return '<text x="' + xAt(ts) + '" y="' + (H - 8) + '" text-anchor="middle" style="fill:var(--ink-soft)" font-size="9">' + label + '</text>';
-    }).join('');
 
-    var visible = active.filter(function (n) { return !evolHidden[n]; });
+    main.innerHTML = header + '<div class="board-wrap evol-wrap evol3d-wrap"><canvas class="evol3d-canvas" aria-label="Gráfico 3D de evolución de puntos"></canvas>' +
+      '<div class="evol-tooltip" id="evolTooltip" hidden></div><span class="p3d-hint">Arrastra para girar · toca una cinta</span></div><div class="evol-legend" id="evolLegend"></div>';
 
-    var linesHTML = visible.map(function (n) {
-      var dates = Object.keys(byPerson[n]).sort();
-      var base = startBalance[n] || 0;
-      var steps = [{ ts: xMinTS, cum: base }];
-      var pts = [];
-      var prevX = xAt(xMinTS), prevY = yAt(base), cum = base;
-      pts.push(prevX + ',' + prevY);
-      dates.forEach(function (d) {
-        cum += byPerson[n][d];
-        var ts = dateTS(d);
-        var x = xAt(ts);
-        pts.push(x + ',' + prevY);
-        var y2 = yAt(cum);
-        pts.push(x + ',' + y2);
-        prevY = y2;
-        steps.push({ ts: ts, cum: cum });
-      });
-      var xEnd = xAt(xMaxTS);
-      pts.push(xEnd + ',' + prevY);
-      var color = avatarColor(n);
-      var stepsAttr = JSON.stringify(steps);
-
-      return '<g data-person="' + n + '">' +
-        '<polyline points="' + pts.join(' ') + '" fill="none" style="stroke:' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
-        '<circle cx="' + xEnd + '" cy="' + prevY + '" r="3.5" style="fill:' + color + '"></circle>' +
-        '<polyline class="evol-hit" data-person="' + escapeHtml(n) + '" data-color="' + color + '" data-steps=\'' + stepsAttr + '\' points="' + pts.join(' ') + '" fill="none" stroke="transparent" stroke-width="14" style="cursor:crosshair"/>' +
-        '</g>';
-    }).join('');
-
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">' + gridHTML + vlinesHTML + linesHTML + xLabelsHTML + '</svg>';
-
-    main.innerHTML = header + '<div class="board-wrap evol-wrap">' + svg + '<div class="evol-tooltip" id="evolTooltip" hidden></div></div><div class="evol-legend" id="evolLegend"></div>';
-
-    var wrapEl = document.querySelector('.evol-wrap');
-    var svgEl = wrapEl.querySelector('svg');
+    var wrapEl = main.querySelector('.evol3d-wrap');
+    var canvas = wrapEl.querySelector('canvas');
+    var ctx = canvas.getContext('2d');
     var tooltipEl = document.getElementById('evolTooltip');
-    var svgPt = svgEl.createSVGPoint();
-    function tsAtClientX(clientX) {
-      var ctm = svgEl.getScreenCTM();
-      if (!ctm) return null;
-      svgPt.x = clientX; svgPt.y = 0;
-      var local = svgPt.matrixTransform(ctm.inverse());
-      var frac = Math.min(1, Math.max(0, (local.x - padL) / plotW));
-      return xMinTS + frac * (xMaxTS - xMinTS);
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var growKey = activeSeason + '|' + entries.length;
+    var grow = (reduced || evol3d.grown[growKey]) ? 1 : 0;
+    var hitPts = [];
+    var W3 = 0, H3 = 0;
+    var LANE = 1.0;
+
+    function hexA(hex, a) {
+      var h = hex.replace('#', ''); var r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
+      return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
     }
-    function valueAtTS(steps, ts) {
-      var v = steps[0].cum;
-      for (var i = 0; i < steps.length; i++) { if (steps[i].ts <= ts) v = steps[i].cum; else break; }
-      return v;
+    function xW(ts) { return -1.25 + (ts - xMinTS) / (xMaxTS - xMinTS) * 2.5; }
+    function yW(v) { return v / maxY * 1.15; }
+    function zW(i) { return series.length > 1 ? LANE - i * (2 * LANE / (series.length - 1)) : 0; }
+    function proj(x, y, z) {
+      var yaw = evol3d.yaw * Math.PI / 180, pit = evol3d.pitch * Math.PI / 180;
+      var x1 = x * Math.cos(yaw) - z * Math.sin(yaw);
+      var z1 = x * Math.sin(yaw) + z * Math.cos(yaw);
+      var yc = y - 0.55;
+      var y2 = yc * Math.cos(pit) - z1 * Math.sin(pit);
+      var z2 = yc * Math.sin(pit) + z1 * Math.cos(pit);
+      var dist = 4.2, sc = dist / (dist - z2);
+      return { x: fit.ox + x1 * sc * fit.k, y: fit.oy - y2 * sc * fit.k, z: z2 };
     }
-    Array.prototype.slice.call(svgEl.querySelectorAll('.evol-hit')).forEach(function (hit) {
-      var steps = JSON.parse(hit.dataset.steps);
-      var name = hit.dataset.person;
-      var color = hit.dataset.color;
-      hit.addEventListener('mousemove', function (e) {
-        var ts = tsAtClientX(e.clientX);
-        if (ts === null) return;
-        var val = valueAtTS(steps, ts);
-        var d = new Date(ts);
-        var dateLabel = d.getUTCDate() + ' ' + MONTH_NAMES[d.getUTCMonth()] + (multiYear ? ' ' + d.getUTCFullYear() : '');
-        tooltipEl.innerHTML = '<b style="color:' + color + '">' + escapeHtml(name) + '</b> · ' + fmt(val) + ' pts<br><span style="opacity:.7">' + dateLabel + '</span>';
-        tooltipEl.hidden = false;
-        var wrapRect = wrapEl.getBoundingClientRect();
-        tooltipEl.style.left = (e.clientX - wrapRect.left + 14) + 'px';
-        tooltipEl.style.top = (e.clientY - wrapRect.top - 12) + 'px';
+    var fit = { k: 1, ox: 0, oy: 0 };
+    function computeFit() {
+      fit = { k: 1, ox: 0, oy: 0 };
+      var yTopB = yW(maxY) + 0.05, xs = [], ys = [];
+      [-1.3, 1.3].forEach(function (x) { [0, yTopB].forEach(function (y) { [-LANE - 0.45, LANE + 0.45].forEach(function (z) {
+        var q = proj(x, y, z); xs.push(q.x); ys.push(q.y); }); }); });
+      var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs), minY = Math.min.apply(null, ys), maxY2 = Math.max.apply(null, ys);
+      var padX = W3 < 500 ? 30 : 70, padT = 22, padB = 30;
+      var k = Math.min((W3 - 2 * padX) / (maxX - minX), (H3 - padT - padB) / (maxY2 - minY));
+      fit = { k: k, ox: padX + ((W3 - 2 * padX) - (maxX - minX) * k) / 2 - minX * k, oy: padT + ((H3 - padT - padB) - (maxY2 - minY) * k) / 2 - minY * k };
+    }
+    function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+    function draw() {
+      if (!document.body.contains(canvas)) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W3 = wrapEl.clientWidth; H3 = Math.round(Math.max(300, Math.min(470, W3 * 0.66)));
+      if (canvas.width !== Math.round(W3 * dpr) || canvas.height !== Math.round(H3 * dpr)) {
+        canvas.width = Math.round(W3 * dpr); canvas.height = Math.round(H3 * dpr); canvas.style.height = H3 + 'px';
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W3, H3);
+      computeFit();
+      var ink = cssVar('--ink'), inkSoft = cssVar('--ink-soft'), lineC = cssVar('--line');
+      var font = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+      var Z0 = -LANE - 0.25, Z1 = LANE + 0.25, X0 = -1.3, X1 = 1.3;
+
+      function poly(pts, fill, stroke, lw) {
+        ctx.beginPath(); pts.forEach(function (p, i) { if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }); ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
+      }
+      function line(a, b, c, lw, dash) { ctx.beginPath(); ctx.setLineDash(dash || []); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = c; ctx.lineWidth = lw || 1; ctx.stroke(); ctx.setLineDash([]); }
+
+      // floor
+      poly([proj(X0, 0, Z0), proj(X1, 0, Z0), proj(X1, 0, Z1), proj(X0, 0, Z1)], 'rgba(76,132,104,.16)', lineC, 1);
+      // back wall (the one facing away from the camera)
+      var wallZ = proj(0, 0.5, Z0).z < proj(0, 0.5, Z1).z ? Z0 : Z1;
+      var wallX = proj(X0, 0.5, 0).z < proj(X1, 0.5, 0).z ? X0 : X1;
+      var yTop = yW(maxY) + 0.05;
+      poly([proj(X0, 0, wallZ), proj(X1, 0, wallZ), proj(X1, yTop, wallZ), proj(X0, yTop, wallZ)], 'rgba(255,255,255,.025)', lineC, 1);
+      poly([proj(wallX, 0, Z0), proj(wallX, 0, Z1), proj(wallX, yTop, Z1), proj(wallX, yTop, Z0)], 'rgba(255,255,255,.02)', lineC, 1);
+      ctx.font = '600 10px ' + font; ctx.fillStyle = inkSoft;
+      for (var g = 1; g <= 4; g++) {
+        var gv = maxY * g / 4, gy = yW(gv);
+        line(proj(X0, gy, wallZ), proj(X1, gy, wallZ), lineC, 1, [3, 3]);
+        line(proj(wallX, gy, Z0), proj(wallX, gy, Z1), lineC, 1, [3, 3]);
+        var lp = proj(wallX, gy, wallZ === Z0 ? Z1 : Z0);
+        ctx.textAlign = 'center'; ctx.fillText(fmt(gv), lp.x, lp.y - 4);
+      }
+      // month lines on the floor
+      var frontZ = wallZ === Z0 ? Z1 : Z0;
+      ticks.forEach(function (ts, i) {
+        var x = xW(ts);
+        line(proj(x, 0, Z0), proj(x, 0, Z1), lineC, 1, [2, 3]);
+        if (ticks.length > 8 && i % 2 === 1) return;
+        var d = new Date(ts), lp = proj(x, 0, frontZ + (frontZ > 0 ? 0.18 : -0.18));
+        ctx.textAlign = 'center'; ctx.fillStyle = inkSoft;
+        ctx.fillText(MONTH_NAMES[d.getUTCMonth()] + (multiYear ? " '" + String(d.getUTCFullYear()).slice(2) : ''), lp.x, lp.y + 4);
       });
-      hit.addEventListener('mouseleave', function () { tooltipEl.hidden = true; });
+
+      // ribbons, far to near
+      hitPts = [];
+      var order = series.map(function (s, i) { return { s: s, z: zW(i), depth: proj(0, 0.3, zW(i)).z }; })
+        .sort(function (a, b) { return a.depth - b.depth; });
+      order.forEach(function (o) {
+        var s = o.s, z = o.z;
+        var dim = evol3d.focus && evol3d.focus !== s.name;
+        var top = [], prev = yW(s.steps[0].cum) * grow;
+        top.push({ x: xW(s.steps[0].ts), y: prev, cum: s.steps[0].cum, ts: s.steps[0].ts });
+        for (var k = 1; k < s.steps.length; k++) {
+          var x = xW(s.steps[k].ts), y = yW(s.steps[k].cum) * grow;
+          top.push({ x: x, y: prev, cum: s.steps[k - 1].cum, ts: s.steps[k].ts });
+          top.push({ x: x, y: y, cum: s.steps[k].cum, ts: s.steps[k].ts });
+          prev = y;
+        }
+        top.push({ x: xW(xMaxTS), y: prev, cum: s.final, ts: xMaxTS });
+        var topP = top.map(function (t) { return proj(t.x, t.y, z); });
+        var base = [proj(xW(xMaxTS), 0, z), proj(xW(xMinTS), 0, z)];
+        var grad = ctx.createLinearGradient(0, Math.min.apply(null, topP.map(function (p) { return p.y; })), 0, base[0].y);
+        grad.addColorStop(0, hexA(s.color, dim ? 0.06 : (evol3d.focus ? 0.6 : 0.42)));
+        grad.addColorStop(1, hexA(s.color, dim ? 0.02 : 0.08));
+        poly(topP.concat(base), grad, null);
+        ctx.beginPath(); topP.forEach(function (p, i) { if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+        ctx.strokeStyle = hexA(s.color, dim ? 0.18 : 1); ctx.lineWidth = evol3d.focus === s.name ? 3.5 : 2.2; ctx.lineJoin = 'round'; ctx.stroke();
+        var endP = topP[topP.length - 1];
+        ctx.beginPath(); ctx.arc(endP.x, endP.y, evol3d.focus === s.name ? 5 : 3.5, 0, Math.PI * 2); ctx.fillStyle = hexA(s.color, dim ? 0.25 : 1); ctx.fill();
+        if (!dim) {
+          ctx.font = (evol3d.focus === s.name ? '700 12px ' : '600 10px ') + font; ctx.textAlign = 'left'; ctx.fillStyle = ink;
+          ctx.fillText(s.name, endP.x + 7, endP.y + 3);
+        }
+        if (!dim) top.forEach(function (t, i) { if (i % 2 === 0 || i === top.length - 1) hitPts.push({ p: topP[i], name: s.name, color: s.color, cum: t.cum, ts: t.ts }); });
+      });
+    }
+
+    function hitAt(cx, cy) {
+      var best = null, bd = 24 * 24;
+      hitPts.forEach(function (h) { var dx = h.p.x - cx, dy = h.p.y - cy, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = h; } });
+      return best;
+    }
+    function showTip(h) {
+      if (!h) { tooltipEl.hidden = true; return; }
+      var d = new Date(h.ts);
+      tooltipEl.innerHTML = '<b style="color:' + h.color + '">' + escapeHtml(h.name) + '</b> · ' + fmt(h.cum) + ' pts<br><span style="opacity:.7">' +
+        d.getUTCDate() + ' ' + MONTH_NAMES[d.getUTCMonth()] + (multiYear ? ' ' + d.getUTCFullYear() : '') + '</span>';
+      tooltipEl.hidden = false;
+      var left = Math.min(h.p.x + 12, W3 - 130);
+      tooltipEl.style.left = Math.max(6, left) + 'px'; tooltipEl.style.top = Math.max(6, h.p.y - 44) + 'px';
+    }
+
+    var drag = null;
+    canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, moved: 0, type: e.pointerType }; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', function (e) {
+      var r = canvas.getBoundingClientRect();
+      if (drag) {
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY;
+        evol3d.yaw = Math.max(-85, Math.min(85, evol3d.yaw + dx * 0.35));
+        if (drag.type === 'mouse') evol3d.pitch = Math.max(4, Math.min(65, evol3d.pitch + dy * 0.3));
+        tooltipEl.hidden = true; draw(); return;
+      }
+      if (e.pointerType === 'mouse') showTip(hitAt(e.clientX - r.left, e.clientY - r.top));
     });
+    function endDrag(e) {
+      if (drag && drag.moved < 6) { var r = canvas.getBoundingClientRect(); showTip(hitAt(e.clientX - r.left, e.clientY - r.top)); }
+      drag = null;
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', function () { drag = null; });
+    canvas.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) tooltipEl.hidden = true; });
+
+    evol3d.redraw = draw;
+    draw();
+    if (grow < 1) {
+      var t0 = null;
+      var anim = function (t) {
+        if (!document.body.contains(canvas)) return;
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 1000); grow = 1 - Math.pow(1 - k, 3); draw();
+        if (k < 1) requestAnimationFrame(anim); else evol3d.grown[growKey] = true;
+      };
+      requestAnimationFrame(anim);
+    }
 
     var legendWrap = document.getElementById('evolLegend');
     active.forEach(function (n) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'evol-legend-btn' + (evolHidden[n] ? ' is-hidden' : '');
+      btn.className = 'evol-legend-btn' + (evolHidden[n] ? ' is-hidden' : '') + (evol3d.focus === n ? ' is-focus' : '');
+      btn.style.color = evol3d.focus === n ? avatarColor(n) : '';
       var i = document.createElement('i');
       i.style.background = avatarColor(n);
       btn.appendChild(i);
-      btn.appendChild(document.createTextNode(n + ' · ' + fmt(finalCum[n])));
-      btn.addEventListener('click', function () {
+      var lbl = document.createElement('span'); lbl.style.color = 'var(--ink)'; lbl.textContent = n + ' · ' + fmt(finalCum[n]);
+      btn.appendChild(lbl);
+      var eye = document.createElement('span'); eye.className = 'evol-eye'; eye.title = evolHidden[n] ? 'Mostrar' : 'Ocultar';
+      eye.textContent = evolHidden[n] ? '👁' : '✕';
+      btn.appendChild(eye);
+      eye.addEventListener('click', function (ev) {
+        ev.stopPropagation();
         evolHidden[n] = !evolHidden[n];
+        if (evolHidden[n] && evol3d.focus === n) evol3d.focus = null;
         renderEvolution();
+      });
+      btn.addEventListener('click', function () {
+        if (evolHidden[n]) { evolHidden[n] = false; evol3d.focus = n; renderEvolution(); return; }
+        evol3d.focus = evol3d.focus === n ? null : n;
+        Array.prototype.forEach.call(legendWrap.children, function (b, idx) {
+          var nm = active[idx]; b.classList.toggle('is-focus', evol3d.focus === nm); b.style.color = evol3d.focus === nm ? avatarColor(nm) : '';
+        });
+        draw();
       });
       legendWrap.appendChild(btn);
     });
@@ -1222,9 +1412,10 @@ var AVATAR_PHOTOS = {
 
     var cardsHTML = years.map(function (y) {
       var isOpen = selectedWinnerYear === y.year;
-      return '<div class="winner-card' + (isOpen ? ' is-open' : '') + '" data-year="' + y.year + '">' +
+      var wDelay = '--d:' + (-(y.year % 7) * 0.9).toFixed(1) + 's';
+      return '<div class="winner-card w3d' + (isOpen ? ' is-open' : '') + '" data-year="' + y.year + '" style="' + wDelay + '">' +
         '<button type="button" class="winner-remove" data-year="' + y.year + '" aria-label="Quitar">✕</button>' +
-        '<div class="winner-year">' + y.year + '</div>' +
+        '<div class="w3d-stage"><div class="w3d-ball"></div><div class="w3d-ped"><div class="w3d-b"></div><div class="w3d-l"></div><div class="w3d-r"></div><div class="w3d-t"></div><div class="w3d-f">' + y.year + '</div></div></div>' +
         avatarHTML(y.winner, 'winner-avatar') +
         '<div class="winner-name">' + y.winner + '</div>' +
         '</div>';
@@ -1368,7 +1559,30 @@ var AVATAR_PHOTOS = {
     }
   }
 
+  (function () {
+    var pitch = document.getElementById('bg3dPitch'); var ticking = false;
+    if (!pitch) return;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY || 0;
+        pitch.style.backgroundPosition = '0 ' + (y * 0.9) + 'px, 0 ' + (y * 0.9) + 'px';
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+  var lastViewKey = null;
   function renderDashboard() {
+    renderDashboardInner();
+    var key = activeSeason + '|' + viewMode + '|' + currentSortKey;
+    var main = document.getElementById('dashboard');
+    if (lastViewKey !== null && key !== lastViewKey && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      main.classList.remove('view3d-in'); void main.offsetWidth; main.classList.add('view3d-in');
+    }
+    lastViewKey = key;
+  }
+  document.getElementById('dashboard').addEventListener('animationend', function (e) { if (e.target === this) this.classList.remove('view3d-in'); });
+  function renderDashboardInner() {
     if (activeSeason === WINNERS_ID) { renderWinners(); return; }
     if (viewMode === 'evolution') { renderEvolution(); return; }
     if (viewMode === 'fiestas') { renderFiestas(); return; }

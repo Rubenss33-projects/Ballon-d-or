@@ -523,6 +523,11 @@
   .profile-season-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
   .profile-season-row:last-child { border-bottom: none; }
   .profile-season-cats { color: var(--ink-soft); font-size: .78rem; }
+  .profile-chart-wrap { margin-bottom: 10px; overflow-x: auto; }
+  .profile-chart { width: 100%; height: auto; display: block; min-width: 200px; }
+  .profile-chart-axis { stroke: var(--line); stroke-width: 1; }
+  .profile-chart-total { font-size: 9px; font-weight: 700; fill: var(--ink); }
+  .profile-chart-label { font-size: 8px; fill: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -1821,22 +1826,66 @@ var AVATAR_PHOTOS = {
 
     // per-season points breakdown — fully derived from the existing score tables,
     // no separate storage needed
-    var rowsHTML = seasons().map(function (seasonEl) {
-      var personEl = seasonEl.querySelector('.person[data-name="' + name + '"]');
-      if (!personEl) return '';
-      var hiddenCats = seasonEl.dataset.hideCats ? seasonEl.dataset.hideCats.split(',') : [];
-      var label = seasonEl.querySelector('.season-label-input').value;
-      var total = personTotal(personEl);
-      var breakdown = CATS.filter(function (c) { return hiddenCats.indexOf(c.key) === -1; })
-        .map(function (c) { return { c: c, v: catValue(personEl, c.key) }; })
-        .filter(function (x) { return x.v; })
-        .map(function (x) { return x.c.emoji + ' ' + fmt(x.v); })
+    var seasonData = buildProfileSeasonData(name);
+    var rowsHTML = seasonData.map(function (d) {
+      var breakdown = d.cats.filter(function (c) { return c.v; })
+        .map(function (c) { return c.emoji + ' ' + fmt(c.v); })
         .join('  ·  ');
-      return '<div class="profile-season-row"><div><strong>' + escapeHtml(label) + '</strong>' +
+      return '<div class="profile-season-row"><div><strong>' + escapeHtml(d.label) + '</strong>' +
         (breakdown ? '<div class="profile-season-cats">' + breakdown + '</div>' : '') +
-        '</div><div class="pts-val">' + fmt(total) + '</div></div>';
+        '</div><div class="pts-val">' + fmt(d.total) + '</div></div>';
     }).join('');
-    document.getElementById('profileSeasons').innerHTML = rowsHTML || '<p class="hint">Sin datos todavía.</p>';
+    var chartHTML = profileChartSVG(seasonData);
+    document.getElementById('profileSeasons').innerHTML =
+      (chartHTML ? '<div class="profile-chart-wrap">' + chartHTML + '</div>' : '') +
+      (rowsHTML || '<p class="hint">Sin datos todavía.</p>');
+  }
+
+  // One entry per season the person has a row in, oldest first (seasons()
+  // is already ordered that way), each with its per-category breakdown —
+  // shared by both the numeric list and the bar chart below.
+  function buildProfileSeasonData(name) {
+    return seasons().map(function (seasonEl) {
+      var personEl = seasonEl.querySelector('.person[data-name="' + name + '"]');
+      if (!personEl) return null;
+      var hiddenCats = seasonEl.dataset.hideCats ? seasonEl.dataset.hideCats.split(',') : [];
+      var cats = CATS.filter(function (c) { return hiddenCats.indexOf(c.key) === -1; })
+        .map(function (c) { return { key: c.key, color: c.color, emoji: c.emoji, label: c.label, v: catValue(personEl, c.key) }; });
+      return { label: seasonEl.querySelector('.season-label-input').value, total: personTotal(personEl), cats: cats };
+    }).filter(Boolean);
+  }
+
+  function shortSeasonLabel(label) {
+    var m = label.match(/\d{4}/);
+    return m ? m[0] : label.slice(0, 10);
+  }
+
+  // Stacked bar chart (plain inline SVG, no canvas/library) so you can see
+  // at a glance whether the total is trending up, and which categories
+  // make it up each season.
+  function profileChartSVG(data) {
+    if (!data.length || !data.some(function (d) { return d.total > 0; })) return '';
+    var maxTotal = Math.max.apply(null, data.map(function (d) { return d.total; }).concat([1]));
+    var barW = 38, gap = 18;
+    var W = data.length * (barW + gap) + gap;
+    var baseY = 118, chartH = 86;
+    var bars = data.map(function (d, i) {
+      var x = gap + i * (barW + gap);
+      var scale = maxTotal > 0 ? chartH / maxTotal : 0;
+      var y = baseY;
+      var rects = d.cats.filter(function (c) { return c.v > 0; }).map(function (c) {
+        var h = c.v * scale;
+        y -= h;
+        return '<rect x="' + x + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + Math.max(h, 0.5).toFixed(1) + '" fill="' + c.color + '"><title>' + c.emoji + ' ' + c.label + ': ' + fmt(c.v) + '</title></rect>';
+      }).join('');
+      var labelY = Math.max(baseY - d.total * scale - 6, 10);
+      return rects +
+        '<text x="' + (x + barW / 2) + '" y="' + labelY + '" text-anchor="middle" class="profile-chart-total">' + fmt(d.total) + '</text>' +
+        '<text x="' + (x + barW / 2) + '" y="' + (baseY + 15) + '" text-anchor="middle" class="profile-chart-label">' + escapeHtml(shortSeasonLabel(d.label)) + '</text>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + W + ' 134" class="profile-chart" preserveAspectRatio="xMidYMid meet">' +
+      '<line x1="0" y1="' + baseY + '" x2="' + W + '" y2="' + baseY + '" class="profile-chart-axis"></line>' +
+      bars + '</svg>';
   }
 
   document.getElementById('profileClose').addEventListener('click', closeProfile);

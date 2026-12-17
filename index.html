@@ -142,7 +142,21 @@
   .tab:hover:not([aria-selected="true"]) { color: var(--ink); border-color: var(--line); }
 
   /* level 2 — marcador vs evolución: a small segmented control, nested under the year */
-  .view-toggle { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; margin-bottom: 16px; }
+  .view-toggle {
+    display: flex; max-width: 100%; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; margin-bottom: 16px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    background-image:
+      linear-gradient(to right, var(--surface-2) 30%, rgba(0,0,0,0)),
+      linear-gradient(to right, rgba(0,0,0,0), var(--surface-2) 70%),
+      radial-gradient(farthest-side at 0% 50%, rgba(0,0,0,.3), rgba(0,0,0,0)),
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.3), rgba(0,0,0,0));
+    background-position: 0 0, 100% 0, 0 0, 100% 0;
+    background-repeat: no-repeat;
+    background-size: 26px 100%, 26px 100%, 10px 70%, 10px 70%;
+    background-attachment: local, local, scroll, scroll;
+    background-color: var(--surface-2);
+  }
+  .view-toggle::-webkit-scrollbar { display: none; }
   .view-btn {
     font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; white-space: nowrap;
     background: transparent; color: var(--ink-soft); border: none; border-radius: 999px; padding: 6px 14px;
@@ -155,7 +169,20 @@
   .view-btn:hover:not([aria-selected="true"]) { color: var(--ink); }
 
   /* level 3 — category filter: quiet text links, clearly subordinate */
-  .category-tabs { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 2px; margin: 0 0 18px; }
+  .category-tabs {
+    display: flex; gap: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding-bottom: 2px; margin: 0 0 18px;
+    background-image:
+      linear-gradient(to right, var(--ground) 20%, rgba(0,0,0,0)),
+      linear-gradient(to right, rgba(0,0,0,0), var(--ground) 80%),
+      radial-gradient(farthest-side at 0% 50%, rgba(217,166,62,.55), rgba(0,0,0,0)),
+      radial-gradient(farthest-side at 100% 50%, rgba(217,166,62,.55), rgba(0,0,0,0));
+    background-position: 0 0, 100% 0, 0 0, 100% 0;
+    background-repeat: no-repeat;
+    background-size: 36px 100%, 36px 100%, 16px 80%, 16px 80%;
+    background-attachment: local, local, scroll, scroll;
+  }
+  .category-tabs::-webkit-scrollbar { display: none; }
   .tab-sm {
     flex: 0 0 auto; font: inherit; font-size: .72rem; font-weight: 600; letter-spacing: .01em; cursor: pointer;
     background: transparent; color: var(--ink-soft); border: 1px solid transparent;
@@ -2118,7 +2145,7 @@ var AVATAR_PHOTOS = {
       if (!isError) statusClearTimer = setTimeout(function () { statusEl.textContent = ''; }, 2500);
     }
     if (typeof window.supabase === 'undefined') {
-      setStatus('No se pudo cargar Supabase (revisa tu conexión).', true);
+      setStatus('Sin conexión por ahora — viendo los últimos datos guardados.', false);
       return;
     }
     var SUPABASE_URL = 'https://frmwamfbvkuhhhniljzt.supabase.co';
@@ -2141,7 +2168,7 @@ var AVATAR_PHOTOS = {
       sb.from('app_state').upsert({ id: 'main', store_html: html, updated_at: new Date().toISOString() }).then(function (res) {
         if (res && res.error) {
           console.error('Ballon d\'Or: fallo al guardar en Supabase', res.error);
-          setStatus('No se ha guardado: ' + (res.error.message || 'error desconocido'), true);
+          setStatus('No se ha podido guardar — inténtalo de nuevo en un momento.', true);
         } else {
           setStatus('Guardado ✓', false);
         }
@@ -2175,7 +2202,7 @@ var AVATAR_PHOTOS = {
     sb.from('app_state').select('store_html').eq('id', 'main').maybeSingle().then(function (res) {
       if (res && res.error) {
         console.error('Ballon d\'Or: fallo al leer de Supabase', res.error);
-        setStatus('No se pudo cargar de la nube: ' + (res.error.message || 'error desconocido'), true);
+        setStatus('Sin conexión por ahora — viendo los últimos datos guardados.', false);
         return;
       }
       if (res && res.data && res.data.store_html) {
@@ -2185,7 +2212,7 @@ var AVATAR_PHOTOS = {
         sb.from('app_state').upsert({ id: 'main', store_html: store.innerHTML, updated_at: new Date().toISOString() }).then(function (r2) {
           if (r2 && r2.error) {
             console.error('Ballon d\'Or: fallo al sembrar Supabase', r2.error);
-            setStatus('No se pudo sembrar la nube: ' + (r2.error.message || 'error desconocido'), true);
+            setStatus('No se ha podido guardar — inténtalo de nuevo en un momento.', true);
           }
         });
       }

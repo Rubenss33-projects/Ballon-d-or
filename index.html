@@ -499,20 +499,16 @@
   /* player profile modal */
   .name-cell { cursor: pointer; }
   .name-cell:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .profile-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+  .profile-modal { position: fixed; inset: 0; z-index: 60; display: block; background: var(--surface); overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .profile-modal[hidden] { display: none; }
-  @media (min-width: 640px) { .profile-modal { align-items: center; } }
-  .profile-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
-  .profile-card {
-    position: relative; z-index: 1; width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 18px 18px 0 0; padding: 22px 20px 28px;
-    box-shadow: 0 -8px 30px rgba(0,0,0,.3);
+  .profile-card { position: relative; width: 100%; max-width: 640px; margin: 0 auto; padding: 0 20px 40px; min-height: 100%; }
+  .profile-close {
+    position: sticky; top: 0; z-index: 2; float: right; margin: 12px 0 0; padding: 7px 11px;
+    backdrop-filter: blur(6px); background: color-mix(in srgb, var(--surface) 75%, transparent);
   }
-  @media (min-width: 640px) { .profile-card { border-radius: 18px; max-height: 80vh; } }
-  .profile-close { position: absolute; top: 12px; right: 12px; padding: 6px 10px; }
-  .profile-head { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
-  .profile-avatar img, .profile-avatar span { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #fff; font-weight: 700; object-fit: cover; }
-  .profile-head h2 { margin: 0; font-size: 1.3rem; }
+  .profile-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-top: 8px; margin: 0 0 20px; clear: both; }
+  .profile-avatar img, .profile-avatar span { width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #fff; font-weight: 700; object-fit: cover; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  .profile-head h2 { margin: 0; font-size: 1.6rem; }
   .profile-section { margin-bottom: 18px; }
   .profile-ballons { margin: 4px 0 0; font-size: .9rem; color: var(--ink-soft); }
   .profile-fields { margin: 8px 0 12px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: .88rem; }
@@ -651,7 +647,6 @@
   </div>
 
   <div id="profileModal" class="profile-modal" hidden>
-    <div class="profile-backdrop"></div>
     <div class="profile-card" role="dialog" aria-modal="true" aria-labelledby="profileName">
       <button class="btn btn-ghost profile-close" id="profileClose" type="button">✕</button>
       <div class="profile-head">
@@ -1889,7 +1884,6 @@ var AVATAR_PHOTOS = {
   }
 
   document.getElementById('profileClose').addEventListener('click', closeProfile);
-  document.querySelector('.profile-backdrop').addEventListener('click', closeProfile);
 
   document.getElementById('profileEditBtn').addEventListener('click', function () {
     var pass = prompt('Contraseña para editar el perfil:');

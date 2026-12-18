@@ -1885,12 +1885,13 @@ var AVATAR_PHOTOS = {
     // age (with birthdate) and a fixed Spanish flag for everyone
     document.getElementById('profileVitals').innerHTML = [
       { icon: '🎂', label: 'Edad', value: age != null ? age + ' años' : '—', sub: birthdateLabel },
-      { icon: '🇪🇸', label: 'Nacionalidad', value: 'España', sub: '' }
+      { icon: '🇪🇸', label: '', value: 'España', sub: '' }
     ].map(function (v) {
       return '<div class="profile-vital"><span class="vital-icon">' + v.icon + '</span>' +
         '<span class="vital-value">' + escapeHtml(v.value) + '</span>' +
         (v.sub ? '<span class="vital-sub">' + escapeHtml(v.sub) + '</span>' : '') +
-        '<span class="vital-label">' + v.label + '</span></div>';
+        (v.label ? '<span class="vital-label">' + v.label + '</span>' : '') +
+        '</div>';
     }).join('');
 
     document.getElementById('profileBirthdateInput').value = birthdate;

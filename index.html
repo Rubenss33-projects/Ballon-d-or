@@ -530,6 +530,7 @@
       <span class="badge" id="readonlyBadge" hidden>Solo lectura</span>
       <span class="hint" id="syncStatus" style="max-width:none"></span>
       <button class="btn btn-gold" id="quickAddBtn">+ Añadir quedada</button>
+      <button class="btn btn-ghost" id="fixCarlosTestBtn">Corregir prueba de Carlos (2026)</button>
       <button class="btn btn-ghost" id="addSeasonBtn" hidden>+ Temporada</button>
       <button class="btn btn-gold" id="editToggle">Editar</button>
     </div>
@@ -2127,6 +2128,29 @@ var AVATAR_PHOTOS = {
       });
     }
   }
+
+  // Temporary button: undoes the test edit made while verifying the
+  // Firebase migration (+1 Cena viernes / +1 Asistencia for Carlos, +1
+  // group quedadas in Temporada 2026). Remove once confirmed fixed.
+  document.getElementById('fixCarlosTestBtn').addEventListener('click', function () {
+    var season = store.querySelector('.season-block[data-id="s2"]');
+    if (!season) { alert('No se ha encontrado la Temporada 2026.'); return; }
+    var gq = season.querySelector('.f-group-quedadas');
+    var row = season.querySelector('.person[data-name="Carlos"]');
+    if (!gq || !row) { alert('No se han encontrado los campos a corregir.'); return; }
+    var cena = row.querySelector('.f-cena');
+    var asist = row.querySelector('.f-asist');
+    if (!confirm('Esto va a poner: Carlos Cena viernes=' + ((parseFloat(cena.value) || 0) - 1) +
+      ', Asistencia=' + ((parseFloat(asist.value) || 0) - 1) +
+      ', Total quedadas 2026=' + ((parseFloat(gq.value) || 0) - 1) + '. ¿Confirmas?')) return;
+    if (cena) setSyncedValue(cena, String((parseFloat(cena.value) || 0) - 1));
+    if (asist) setSyncedValue(asist, String((parseFloat(asist.value) || 0) - 1));
+    setSyncedValue(gq, String((parseFloat(gq.value) || 0) - 1));
+    render();
+    refreshTotalsUI();
+    cena.dispatchEvent(new Event('input', { bubbles: true }));
+    alert('Hecho. En unos segundos debería verse "Guardado ✓" abajo.');
+  });
 
   document.getElementById('qaSubmit').addEventListener('click', function () {
     var msg = document.getElementById('qaMsg');
